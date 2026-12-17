@@ -6,43 +6,37 @@ This repository features both the client-side interactive dashboard and a **Node
 
 ---
 
-## 🛠 Developer Scripts & Data Pipeline
+## 🚀 Production Build (`dist/`)
 
-The project features a suite of Node.js utility scripts designed to manage, seed, compile, and enrich the study databases. Below is a guide on how these scripts are used to generate the system's static assets.
+This project now uses a **Single Source of Truth (SSOT)** architecture. 
+All fragmented datasets and legacy generation scripts have been consolidated. 
+
+To deploy this project to production (e.g. Vercel, GitHub Pages, Netlify), **only the files inside the `dist/` folder are required**:
+- `dist/index.html`
+- `dist/PROJECT_OVERVIEW.md`
+- `dist/data/database.json` (Master SSOT containing all 254+ questions)
+- `dist/data/category_config.json`
+- `dist/data/glossary.json`
+- `dist/data/keyword-links.json`
+
+For a detailed breakdown of the architecture, please read the [Project Overview](dist/PROJECT_OVERVIEW.md) document.
+
+---
+
+## 🛠 Developer Scripts & Data Pipeline (Archived)
+
+The project historically featured a suite of Node.js utility scripts designed to manage, seed, compile, and enrich the study databases. These scripts are now preserved in the `archive/scripts/` directory for reference.
 
 ```
 Data Source (.md)  ──[Compilers]──>  Dataset (.json)  ──[Injectors]──>  Enriched scenarios.json
 ```
 
 ### 1. Data Pipeline Execution Order
-If you are rebuilding the entire application dataset from scratch, execute the scripts in the following order:
-
+If you are rebuilding the entire application dataset from scratch, execute the scripts in the
 ```bash
-# 1. Compile the glossary definitions
-node generate_seed.js
-
-# 2. Extract keywords and establish cross-mentions
-node extract_glossary.js
-
-# 3. Inject interview Q&As into scenarios.json
-node inject_qa.js
-
-# 4. Generate core concepts for scenarios.json
-node inject_core_concepts.js
-
-# 5. Populate follow-up questions for scenarios.json
-node generate_followups.js
-
-# 6. Compile custom company interview datasets
-node generate_hexaview_json.js
-node generate_hexaview_r1_json.js
-node generate_noventiq_r1_json.js
-
-# 7. Tag all questions with global IDs (Q0001-Q0206) & categories (C001-C017)
-node tag_questions.js
-
-# 8. Merge all datasets into combined database (merged.json)
-node merge_datasets.js
+# Note: The data generation pipeline has been archived as the project transitioned to a Single Source of Truth (SSOT).
+# All edits should now be made directly to data/database.json.
+# Historical generation scripts are preserved in archive/scripts/
 ```
 
 ---
@@ -143,7 +137,7 @@ node merge_datasets.js
 - **Purpose**: Compilers that parse raw text/markdown interview dossiers (`Hexaview-R1.md`, `Hexaview-R2.md`, `Noventiq-R1.md`) and output structured JSON databases matching the dashboard's rendering engine.
 - **Run command**:
   ```bash
-  node generate_hexaview_r1_json.js
+  node scripts/generate_hexaview_r1_json.js
   ```
 - **Outputs**: `hexaview_r1.json`, `hexaview_r2.json`, `noventiq_r1.json`
 
@@ -160,7 +154,7 @@ node merge_datasets.js
 - **Purpose**: Concatenates all 206 questions across all 5 datasets into a single unified JSON database (`merged.json`). Each entry is tagged with its original `sourceDataset` name and index.
 - **Run command**:
   ```bash
-  node merge_datasets.js
+  node scripts/merge_datasets.js
   ```
 - **UI Integration**: Accessible directly from the **Interviews** dropdown as **`"📦 All Questions (206)"`**.
 
@@ -196,28 +190,28 @@ The interactive study dashboard (`index.html`) features a dual-mode index modal 
 
 The application is structured to serve as an ultra-fast, fully client-side single-page application (SPA).
 
-```
+```text
 38/
+├── dist/                                       # 🚀 PRODUCTION BUILD DIRECTORY (Deploy this!)
+│   ├── index.html                              # Production SPA Dashboard
+│   ├── PROJECT_OVERVIEW.md                     # Production Architecture & Feature Guide
+│   └── data/                                   # Production SSOT databases (database.json, etc.)
 ├── index.html                                  # Main dashboard (HTML + CSS + JS)
-├── devops_interview_study_dashboard_38.html     # Identical backup copy of index.html
-├── scenarios.json                              # Main Kubernetes/Troubleshooting scenarios database (135 Qs)
-├── hexaview_r1.json                            # Hexaview Round 1 interview slides (16 Qs)
-├── hexaview_r2.json                            # Hexaview Round 2 interview slides (18 Qs)
-├── noventiq_r1.json                            # Noventiq Round 1 interview slides (8 Qs)
-├── infra_azure.json                            # Azure Infra JD-aligned slides (29 Qs)
-├── infinite_locus.json                         # Coforge / Infinite Locus JD Prep questions (48 Qs, 100% authentic zero-template answers)
-├── infinite_locus_interview.json               # Infinite Locus Interview round questions (28 Qs)
-├── hr_behavioral.json                          # Authentic behavioral interview answers base (Anam Ansari / Coforge)
-├── merged.json                                 # Combined database containing all 254 questions
-├── category_config.json                        # Category definitions & priorities (C001-C017)
-├── glossary.json                               # Processed keywords & definitions database
-├── keyword-links.json                          # Keywords cross-reference links
-├── BUG_BACKLOG_AND_RCA.md                      # Canonical Bug Backlog & Root Cause Analysis (RCA) log
-├── NAVIGATION_AND_INDEXING_ARCHITECTURE.md     # Navigation System & Dual-Mode Indexing Architecture guide
-├── INDEX_COMPONENT_DESIGN.md                   # UI Specification for Rebuilding the Index Modal (React/JSX)
-├── LEARNING_FEATURES_AND_PROGRESS_TRACKING.md  # Learning, Progress Tracking & Contextualization Features guide
-├── *.js                                        # Node.js data pipeline scripts
-└── README.md                                   # This documentation file
+├── devops_interview_study_dashboard_38.html    # Identical backup copy of index.html
+├── README.md                                   # This documentation file
+├── data/                                       # Development databases and configurations
+│   ├── database.json                           # Master Single Source of Truth (SSOT) database containing all questions
+│   ├── category_config.json                    # Category definitions & priorities (C001-C017)
+│   ├── glossary.json                           # Processed keywords & definitions database
+│   └── keyword-links.json                      # Keywords cross-reference links
+├── docs/                                       # Additional development documentation
+│   ├── BUG_BACKLOG_AND_RCA.md                  # Canonical Bug Backlog & Root Cause Analysis (RCA) log
+│   ├── NAVIGATION_AND_INDEXING_ARCHITECTURE.md # Navigation System & Dual-Mode Indexing Architecture guide
+│   ├── INDEX_COMPONENT_DESIGN.md               # UI Specification for Rebuilding the Index Modal (React/JSX)
+│   ├── PROJECT_RESTRUCTURE.md                  # Documentation on the SSOT Architecture and file migrations
+│   └── LEARNING_FEATURES_AND_PROGRESS_TRACKING.md # Learning, Progress Tracking & Contextualization Features guide
+└── archive/                                    # Historical data pipelines
+    └── scripts/                                # Obsolete Node.js data generation scripts
 ```
 
 ### Tech Stack
@@ -233,12 +227,16 @@ Because the dashboard retrieves its databases via HTTP requests (`fetch`), brows
 
 ### Option A: Python (Built-in)
 ```bash
+# Navigate to the production build folder
+cd dist
 # Start server on port 8000
 python3 -m http.server 8000
 ```
 
 ### Option B: Node.js (serve package)
 ```bash
+# Navigate to the production build folder
+cd dist
 # Start server globally or via npx
 npx serve
 ```

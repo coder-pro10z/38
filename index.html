@@ -1652,7 +1652,7 @@
                         <div class="dropdown-item" id="opt-infinite-locus" onclick="selectDataset('infinite_locus')">JD Prep (48 Q&A) <span></span></div>
                         <div class="dropdown-item" id="opt-infinite-locus-interview" onclick="selectDataset('infinite_locus_interview')">Infinite Locus Interview (28 Q&A) <span></span></div>
                         <hr style="border: 0; border-top: 1px solid var(--border); margin: 4px 0;">
-                        <div class="dropdown-item" id="opt-merged-dataset" onclick="selectDataset('merged')">📦 All Questions (254) <span></span></div>
+                        <div class="dropdown-item" id="opt-merged-dataset" onclick="selectDataset('merged')">📦 All Questions (266) <span></span></div>
                         <div class="dropdown-item active-item" id="opt-default-dataset" onclick="selectDataset('default')">Default Scenarios <span>✓</span></div>
                     </div>
                 </div>
@@ -1764,7 +1764,7 @@ try {
 
 let ratings = {}; // Maps index to 'done', 'review', 'revisit'
 try {
-    const saved = localStorage.getItem('k8s_dashboard_ratings');
+    const saved = localStorage.getItem('global_interview_ratings');
     if (saved) ratings = JSON.parse(saved);
 } catch (e) {
     console.error('Failed to load ratings:', e);
@@ -1894,113 +1894,24 @@ async function jumpToSource(ref) {
     
     if (titleToSearch) {
         const cleanTitle = titleToSearch.toLowerCase().trim();
-        const foundIndex = scenarios.findIndex(s => s.title.toLowerCase().trim() === cleanTitle);
-        if (foundIndex !== -1) {
-            currentIndex = foundIndex;
-            solutionRevealed = false;
+        const foundQuestion = globalDatabase.find(q => q.title && q.title.toLowerCase().trim() === cleanTitle);
+        
+        if (foundQuestion) {
+            await selectDataset(foundQuestion.sourceDataset);
             
-            // Close drawers and modals
-            const drawer = document.getElementById('glossary-drawer');
-            if (drawer) drawer.classList.remove('active');
-            const modal = document.getElementById('index-modal');
-            if (modal) modal.classList.remove('active');
-            
-            setMode('learn');
-            return true;
-        }
-        
-        // Check defaultScenarios
-        let altIndex = defaultScenarios.findIndex(s => s.title.toLowerCase().trim() === cleanTitle);
-        if (altIndex !== -1) {
-            await selectDataset('default');
-            currentIndex = altIndex;
-            solutionRevealed = false;
-            const drawer = document.getElementById('glossary-drawer');
-            if (drawer) drawer.classList.remove('active');
-            const modal = document.getElementById('index-modal');
-            if (modal) modal.classList.remove('active');
-            setMode('learn');
-            return true;
-        }
-        
-        // Check hexaviewR1Scenarios
-        if (hexaviewR1Scenarios.length === 0) {
-            try {
-                const res = await fetch('hexaview_r1.json');
-                if (res.ok) hexaviewR1Scenarios = await res.json();
-            } catch(e) { console.error('Failed to pre-fetch hexaview R1:', e); }
-        }
-        altIndex = hexaviewR1Scenarios.findIndex(s => s.title.toLowerCase().trim() === cleanTitle);
-        if (altIndex !== -1) {
-            await selectDataset('hexaview_r1');
-            currentIndex = altIndex;
-            solutionRevealed = false;
-            const drawer = document.getElementById('glossary-drawer');
-            if (drawer) drawer.classList.remove('active');
-            const modal = document.getElementById('index-modal');
-            if (modal) modal.classList.remove('active');
-            setMode('learn');
-            return true;
-        }
-        
-        // Check hexaviewR2Scenarios
-        if (hexaviewR2Scenarios.length === 0) {
-            try {
-                const res = await fetch('hexaview_r2.json');
-                if (res.ok) hexaviewR2Scenarios = await res.json();
-            } catch(e) { console.error('Failed to pre-fetch hexaview R2:', e); }
-        }
-        altIndex = hexaviewR2Scenarios.findIndex(s => s.title.toLowerCase().trim() === cleanTitle);
-        if (altIndex !== -1) {
-            await selectDataset('hexaview_r2');
-            currentIndex = altIndex;
-            solutionRevealed = false;
-            const drawer = document.getElementById('glossary-drawer');
-            if (drawer) drawer.classList.remove('active');
-            const modal = document.getElementById('index-modal');
-            if (modal) modal.classList.remove('active');
-            setMode('learn');
-            return true;
-        }
-        
-        // Check noventiqR1Scenarios
-        if (noventiqR1Scenarios.length === 0) {
-            try {
-                const res = await fetch('noventiq_r1.json');
-                if (res.ok) noventiqR1Scenarios = await res.json();
-            } catch(e) { console.error('Failed to pre-fetch noventiq R1:', e); }
-        }
-        altIndex = noventiqR1Scenarios.findIndex(s => s.title.toLowerCase().trim() === cleanTitle);
-        if (altIndex !== -1) {
-            await selectDataset('noventiq_r1');
-            currentIndex = altIndex;
-            solutionRevealed = false;
-            const drawer = document.getElementById('glossary-drawer');
-            if (drawer) drawer.classList.remove('active');
-            const modal = document.getElementById('index-modal');
-            if (modal) modal.classList.remove('active');
-            setMode('learn');
-            return true;
-        }
-        
-        // Check infraAzureScenarios
-        if (infraAzureScenarios.length === 0) {
-            try {
-                const res = await fetch('infra_azure.json');
-                if (res.ok) infraAzureScenarios = await res.json();
-            } catch(e) { console.error('Failed to pre-fetch infra azure:', e); }
-        }
-        altIndex = infraAzureScenarios.findIndex(s => s.title.toLowerCase().trim() === cleanTitle);
-        if (altIndex !== -1) {
-            await selectDataset('infra_azure');
-            currentIndex = altIndex;
-            solutionRevealed = false;
-            const drawer = document.getElementById('glossary-drawer');
-            if (drawer) drawer.classList.remove('active');
-            const modal = document.getElementById('index-modal');
-            if (modal) modal.classList.remove('active');
-            setMode('learn');
-            return true;
+            const altIndex = scenarios.findIndex(s => s.title && s.title.toLowerCase().trim() === cleanTitle);
+            if (altIndex !== -1) {
+                currentIndex = altIndex;
+                solutionRevealed = false;
+                
+                const drawer = document.getElementById('glossary-drawer');
+                if (drawer) drawer.classList.remove('active');
+                const modal = document.getElementById('index-modal');
+                if (modal) modal.classList.remove('active');
+                
+                setMode('learn');
+                return true;
+            }
         }
     }
     
@@ -2481,42 +2392,27 @@ function rateFlashcard(rating) {
         console.error('Failed to save flashcard progress:', e);
     }
     
-    // Quick flip animation indicator, then next card
     setTimeout(() => {
         navigateFlashcard(1);
     }, 200);
 }
 
-// Load scenarios from external JSON file
+let globalDatabase = [];
 let scenarios = [];
-let defaultScenarios = [];
-let hexaviewR1Scenarios = [];
-let hexaviewR2Scenarios = [];
-let noventiqR1Scenarios = [];
-let infraAzureScenarios = [];
-let infiniteLocusScenarios = [];
-let infiniteLocusInterviewScenarios = [];
-let mergedScenarios = [];
 
 async function selectDataset(type) {
     if (type === currentDataset) return;
     try {
         localStorage.setItem('last_selected_dataset', type);
-    } catch(e) {
-        console.error('Failed to save dataset selection:', e);
-    }
+    } catch(e) {}
     
     currentDataset = type;
     solutionRevealed = false;
-    
-    // Load the last slide index saved for this specific dataset
     currentIndex = 0;
     try {
         const savedIdx = localStorage.getItem('last_slide_index_' + currentDataset);
         if (savedIdx !== null) currentIndex = parseInt(savedIdx, 10);
-    } catch(e) {
-        console.error('Failed to load last index for dataset:', e);
-    }
+    } catch(e) {}
     
     const optHexR1 = document.getElementById('opt-hexaview-r1');
     const optHexR2 = document.getElementById('opt-hexaview-r2');
@@ -2529,172 +2425,74 @@ async function selectDataset(type) {
     
     if (optHexR1 && optHexR2 && optNovR1 && optDef) {
         optHexR1.classList.remove('active-item');
-        optHexR1.querySelector('span').innerText = '';
+        if(optHexR1.querySelector('span')) optHexR1.querySelector('span').innerText = '';
         optHexR2.classList.remove('active-item');
-        optHexR2.querySelector('span').innerText = '';
+        if(optHexR2.querySelector('span')) optHexR2.querySelector('span').innerText = '';
         optNovR1.classList.remove('active-item');
-        optNovR1.querySelector('span').innerText = '';
-        if (optInfraAz) { optInfraAz.classList.remove('active-item'); optInfraAz.querySelector('span').innerText = ''; }
-        if (optInfLocus) { optInfLocus.classList.remove('active-item'); optInfLocus.querySelector('span').innerText = ''; }
-        if (optInfLocusInterview) { optInfLocusInterview.classList.remove('active-item'); optInfLocusInterview.querySelector('span').innerText = ''; }
-        if (optMerged) { optMerged.classList.remove('active-item'); optMerged.querySelector('span').innerText = ''; }
+        if(optNovR1.querySelector('span')) optNovR1.querySelector('span').innerText = '';
+        if (optInfraAz) { optInfraAz.classList.remove('active-item'); if(optInfraAz.querySelector('span')) optInfraAz.querySelector('span').innerText = ''; }
+        if (optInfLocus) { optInfLocus.classList.remove('active-item'); if(optInfLocus.querySelector('span')) optInfLocus.querySelector('span').innerText = ''; }
+        if (optInfLocusInterview) { optInfLocusInterview.classList.remove('active-item'); if(optInfLocusInterview.querySelector('span')) optInfLocusInterview.querySelector('span').innerText = ''; }
+        if (optMerged) { optMerged.classList.remove('active-item'); if(optMerged.querySelector('span')) optMerged.querySelector('span').innerText = ''; }
         optDef.classList.remove('active-item');
-        optDef.querySelector('span').innerText = '';
+        if(optDef.querySelector('span')) optDef.querySelector('span').innerText = '';
         
-        if (type === 'hexaview_r1') {
-            optHexR1.classList.add('active-item');
-            optHexR1.querySelector('span').innerText = '✓';
-        } else if (type === 'hexaview_r2') {
-            optHexR2.classList.add('active-item');
-            optHexR2.querySelector('span').innerText = '✓';
-        } else if (type === 'noventiq_r1') {
-            optNovR1.classList.add('active-item');
-            optNovR1.querySelector('span').innerText = '✓';
-        } else if (type === 'infra_azure') {
-            if (optInfraAz) { optInfraAz.classList.add('active-item'); optInfraAz.querySelector('span').innerText = '✓'; }
-        } else if (type === 'infinite_locus') {
-            if (optInfLocus) { optInfLocus.classList.add('active-item'); optInfLocus.querySelector('span').innerText = '✓'; }
-        } else if (type === 'infinite_locus_interview') {
-            if (optInfLocusInterview) { optInfLocusInterview.classList.add('active-item'); optInfLocusInterview.querySelector('span').innerText = '✓'; }
-        } else if (type === 'merged') {
-            if (optMerged) { optMerged.classList.add('active-item'); optMerged.querySelector('span').innerText = '✓'; }
-        } else {
-            optDef.classList.add('active-item');
-            optDef.querySelector('span').innerText = '✓';
-        }
+        if (type === 'hexaview_r1') { optHexR1.classList.add('active-item'); optHexR1.querySelector('span').innerText = '✓'; }
+        else if (type === 'hexaview_r2') { optHexR2.classList.add('active-item'); optHexR2.querySelector('span').innerText = '✓'; }
+        else if (type === 'noventiq_r1') { optNovR1.classList.add('active-item'); optNovR1.querySelector('span').innerText = '✓'; }
+        else if (type === 'infra_azure') { if(optInfraAz) { optInfraAz.classList.add('active-item'); optInfraAz.querySelector('span').innerText = '✓'; } }
+        else if (type === 'infinite_locus') { if(optInfLocus) { optInfLocus.classList.add('active-item'); optInfLocus.querySelector('span').innerText = '✓'; } }
+        else if (type === 'infinite_locus_interview') { if(optInfLocusInterview) { optInfLocusInterview.classList.add('active-item'); optInfLocusInterview.querySelector('span').innerText = '✓'; } }
+        else if (type === 'merged') { if(optMerged) { optMerged.classList.add('active-item'); optMerged.querySelector('span').innerText = '✓'; } }
+        else { optDef.classList.add('active-item'); optDef.querySelector('span').innerText = '✓'; }
     }
     
-    document.getElementById('interviews-menu').classList.remove('active');
+    const menu = document.getElementById('interviews-menu');
+    if (menu) menu.classList.remove('active');
 
     try {
-        if (type === 'hexaview_r1') {
-            if (hexaviewR1Scenarios.length === 0) {
-                const res = await fetch('hexaview_r1.json?v=254');
-                if (!res.ok) throw new Error("Could not load Hexaview R1 dataset");
-                hexaviewR1Scenarios = await res.json();
-            }
-            scenarios = hexaviewR1Scenarios;
-            
-            ratings = {};
-            try {
-                const saved = localStorage.getItem('hexaview_r1_ratings');
-                if (saved) ratings = JSON.parse(saved);
-            } catch(e) { console.error('Failed to load hexaview R1 ratings:', e); }
-        } else if (type === 'hexaview_r2') {
-            if (hexaviewR2Scenarios.length === 0) {
-                const res = await fetch('hexaview_r2.json?v=254');
-                if (!res.ok) throw new Error("Could not load Hexaview R2 dataset");
-                hexaviewR2Scenarios = await res.json();
-            }
-            scenarios = hexaviewR2Scenarios;
-            
-            ratings = {};
-            try {
-                const saved = localStorage.getItem('hexaview_r2_ratings');
-                if (saved) ratings = JSON.parse(saved);
-            } catch(e) { console.error('Failed to load hexaview R2 ratings:', e); }
-        } else if (type === 'noventiq_r1') {
-            if (noventiqR1Scenarios.length === 0) {
-                const res = await fetch('noventiq_r1.json?v=254');
-                if (!res.ok) throw new Error("Could not load Noventiq R1 dataset");
-                noventiqR1Scenarios = await res.json();
-            }
-            scenarios = noventiqR1Scenarios;
-            
-            ratings = {};
-            try {
-                const saved = localStorage.getItem('noventiq_r1_ratings');
-                if (saved) ratings = JSON.parse(saved);
-            } catch(e) { console.error('Failed to load noventiq R1 ratings:', e); }
-        } else if (type === 'infra_azure') {
-            if (infraAzureScenarios.length === 0) {
-                const res = await fetch('infra_azure.json?v=254');
-                if (!res.ok) throw new Error("Could not load Azure Infra dataset");
-                infraAzureScenarios = await res.json();
-            }
-            scenarios = infraAzureScenarios;
-            
-            ratings = {};
-            try {
-                const saved = localStorage.getItem('infra_azure_ratings');
-                if (saved) ratings = JSON.parse(saved);
-            } catch(e) { console.error('Failed to load infra azure ratings:', e); }
-        } else if (type === 'infinite_locus') {
-            if (infiniteLocusScenarios.length === 0) {
-                const res = await fetch('infinite_locus.json?v=254');
-                if (!res.ok) throw new Error("Could not load Infinite Locus dataset");
-                infiniteLocusScenarios = await res.json();
-            }
-            scenarios = infiniteLocusScenarios;
-            
-            ratings = {};
-            try {
-                const saved = localStorage.getItem('infinite_locus_ratings');
-                if (saved) ratings = JSON.parse(saved);
-            } catch(e) { console.error('Failed to load infinite locus ratings:', e); }
-        } else if (type === 'infinite_locus_interview') {
-            if (infiniteLocusInterviewScenarios.length === 0) {
-                const res = await fetch('infinite_locus_interview.json?v=1');
-                if (!res.ok) throw new Error("Could not load Infinite Locus Interview dataset");
-                infiniteLocusInterviewScenarios = await res.json();
-            }
-            scenarios = infiniteLocusInterviewScenarios;
-            
-            ratings = {};
-            try {
-                const saved = localStorage.getItem('infinite_locus_interview_ratings');
-                if (saved) ratings = JSON.parse(saved);
-            } catch(e) { console.error('Failed to load infinite locus interview ratings:', e); }
-        } else if (type === 'merged') {
-            if (mergedScenarios.length === 0) {
-                const res = await fetch('merged.json?v=254');
-                if (!res.ok) throw new Error("Could not load Merged dataset");
-                mergedScenarios = await res.json();
-            }
-            scenarios = mergedScenarios;
-            
-            ratings = {};
-            try {
-                const saved = localStorage.getItem('merged_ratings');
-                if (saved) ratings = JSON.parse(saved);
-            } catch(e) { console.error('Failed to load merged ratings:', e); }
+        if (type === 'merged') {
+            scenarios = globalDatabase;
+        } else if (type === 'default') {
+            scenarios = globalDatabase.filter(q => q.sourceDataset === 'default');
         } else {
-            scenarios = defaultScenarios;
-            
-            ratings = {};
-            try {
-                const saved = localStorage.getItem('k8s_dashboard_ratings');
-                if (saved) ratings = JSON.parse(saved);
-            } catch(e) { console.error('Failed to load default ratings:', e); }
+            scenarios = globalDatabase.filter(q => q.sourceDataset === type);
         }
         
-        // Load the last slide index saved for this specific dataset
-        currentIndex = 0;
+        ratings = {};
         try {
-            const savedIdx = localStorage.getItem('last_slide_index_' + currentDataset);
-            if (savedIdx !== null) currentIndex = parseInt(savedIdx, 10);
-        } catch(e) {
-            console.error('Failed to load last index for dataset:', e);
-        }
-        
+            const saved = localStorage.getItem('global_interview_ratings');
+            if (saved) ratings = JSON.parse(saved);
+        } catch(e) { }
+
+        if (currentIndex >= scenarios.length || isNaN(currentIndex)) currentIndex = 0;
         setMode('learn');
     } catch(err) {
         console.error(err);
-        alert("Failed to load dataset: " + err.message);
+        alert("Failed to filter dataset: " + err.message);
     }
 }
 
 async function loadScenarios() {
     try {
         const [scenariosRes, glossaryRes, linksRes] = await Promise.all([
-            fetch('scenarios.json?v=254'),
-            fetch('glossary.json?v=254'),
-            fetch('keyword-links.json?v=254')
+            fetch('data/database.json?v=266'),
+            fetch('data/glossary.json?v=266'),
+            fetch('data/keyword-links.json?v=266')
         ]);
         
         if (!scenariosRes.ok) throw new Error(`Scenarios error: ${scenariosRes.status}`);
-        scenarios = await scenariosRes.json();
-        defaultScenarios = scenarios;
+        globalDatabase = await scenariosRes.json();
+        
+        if (currentDataset === 'default' || !currentDataset) {
+            scenarios = globalDatabase.filter(q => q.sourceDataset === 'default');
+        } else {
+            if (currentDataset === 'merged') {
+                scenarios = globalDatabase;
+            } else {
+                scenarios = globalDatabase.filter(q => q.sourceDataset === currentDataset);
+            }
+        }
         
         if (glossaryRes.ok) {
             glossary = await glossaryRes.json();
@@ -2725,6 +2523,7 @@ async function loadScenarios() {
             currentDataset = 'default'; // Reset to force selectDataset to load
             await selectDataset(lastDatasetType);
         } else {
+            if (currentIndex >= scenarios.length || isNaN(currentIndex)) currentIndex = 0;
             renderScenario();
         }
     } catch (error) {

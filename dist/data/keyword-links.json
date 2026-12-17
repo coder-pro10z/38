@@ -7132,5 +7132,106 @@
       "SC-133: Decorators",
       "SC-134: Production Python Design"
     ]
+  },
+  {
+    "keywordId": "KW-000525",
+    "mentionedIn": [
+      "SC-254: Bicep vs ARM Templates vs Terraform — Azure IaC Comparison"
+    ]
+  },
+  {
+    "keywordId": "KW-000526",
+    "mentionedIn": [
+      "SC-197: Azure Landing Zones & Subscriptions",
+      "SC-205: Interview FAQ Master Reference",
+      "SC-242: Biggest achievement",
+      "SC-254: Bicep vs ARM Templates vs Terraform — Azure IaC Comparison"
+    ]
+  },
+  {
+    "keywordId": "KW-000527",
+    "mentionedIn": [
+      "SC-15: App Cannot Access Azure SQL (Auth)",
+      "SC-26: RBAC / IAM",
+      "SC-32: Azure Key Vault",
+      "SC-196: Subscription Governance & Azure Policy",
+      "SC-201: Azure Identity & Access Governance",
+      "SC-205: Interview FAQ Master Reference",
+      "SC-218: Terraform depends_on — Explicit Resource Dependency Declaration",
+      "SC-255: Managed Identity vs Service Principal vs Workload Identity Federation (OIDC)",
+      "SC-262: Azure App Service Zero-Downtime Deployment Slots & Private ACR Pulls"
+    ]
+  },
+  {
+    "keywordId": "KW-000528",
+    "mentionedIn": [
+      "SC-9: Jenkins Pipeline Suddenly Failing",
+      "SC-22: GitHub Actions",
+      "SC-26: RBAC / IAM",
+      "SC-205: Interview FAQ Master Reference",
+      "SC-211: Azure DevOps Library — Variable Groups & Secret Management",
+      "SC-255: Managed Identity vs Service Principal vs Workload Identity Federation (OIDC)",
+      "SC-263: Scenario: Azure DevOps Pipeline Fails at 2 AM with AADSTS7000215 Invalid Client Secret"
+    ]
+  },
+  {
+    "keywordId": "KW-000529",
+    "mentionedIn": [
+      "SC-158: Artifact Storage & Publishing",
+      "SC-191: Multi-Region DR Strategy",
+      "SC-208: Role in the Deployment Process — CI/CD Pipeline Ownership",
+      "SC-210: Continuous Integration (CI) vs Continuous Delivery / Deployment (CD)",
+      "SC-212: Self-Hosted Agent vs Microsoft-Hosted Agent in Azure DevOps",
+      "SC-216: Terraform Outputs — Exposing Values Between Modules and Pipelines",
+      "SC-251: CI/CD Pipeline Architecture — End-to-End Automated Delivery in Azure DevOps",
+      "SC-262: Azure App Service Zero-Downtime Deployment Slots & Private ACR Pulls"
+    ]
+  },
+  {
+    "keywordId": "KW-000530",
+    "mentionedIn": [
+      "SC-214: terraform init — Provider Downloads & Backend Initialisation",
+      "SC-257: Terraform GitOps PR Workflow & IaC Security Scanning (tfsec / Checkov)",
+      "SC-261: Securing Azure Storage Account for Terraform Remote State"
+    ]
+  },
+  {
+    "keywordId": "KW-000531",
+    "mentionedIn": [
+      "SC-136: Current Project Architecture",
+      "SC-265: Azure Repos Branching Strategies — Trunk-Based vs GitHub Flow vs GitFlow & Branch Policies"
+    ]
+  },
+  {
+    "keywordId": "KW-000532",
+    "mentionedIn": [
+      "SC-256: Reusable Azure DevOps YAML Templates, Environments & Approval Gates"
+    ]
+  },
+  {
+    "keywordId": "KW-000533",
+    "mentionedIn": [
+      "SC-257: Terraform GitOps PR Workflow & IaC Security Scanning (tfsec / Checkov)"
+    ]
+  },
+  {
+    "keywordId": "KW-000534",
+    "mentionedIn": [
+      "SC-259: Terraform Drift Detection & Importing Existing Azure Resources"
+    ]
+  },
+  {
+    "keywordId": "KW-000535",
+    "mentionedIn": [
+      "SC-258: Terraform for_each vs count — Avoiding Index-Shift Destruction"
+    ]
+  },
+  {
+    "keywordId": "KW-000536",
+    "mentionedIn": []
+  },
+  {
+    "keywordId": "KW-000537",
+    "mentionedIn": []
   }
 ]

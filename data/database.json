@@ -27192,9 +27192,10 @@
       "why": "Contrasting stateless ARM/Bicep against stateful multi-provider Terraform — and knowing az deployment group what-if — shows architectural judgment rather than tool dogma."
     },
     "interview_kill_shot": "Bicep eliminates state-file overhead for Azure-only teams with Day-0 API support, while Terraform wins whenever you need cross-provider orchestration and deterministic state lifecycle management.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 29,
-    "displayIndex": 255
+    "sourceDataset": "hcl",
+    "sourceIndex": 0,
+    "displayIndex": 255,
+    "company": "HCL"
   },
   {
     "id": "Q0256",
@@ -27264,9 +27265,10 @@
       "why": "Recommending Managed Identity for intra-Azure workloads and Workload Identity Federation (OIDC) for CI/CD pipelines demonstrates modern zero-trust Azure security."
     },
     "interview_kill_shot": "Never store Service Principal secrets when you can use Managed Identities inside Azure and Workload Identity Federation (OIDC) from Azure DevOps.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 30,
-    "displayIndex": 256
+    "sourceDataset": "hcl",
+    "sourceIndex": 1,
+    "displayIndex": 256,
+    "company": "HCL"
   },
   {
     "id": "Q0257",
@@ -27305,9 +27307,10 @@
       "why": "Knowing the difference between `extends` (governance) vs `template` includes, plus Environment checks like Branch Control and Exclusive Locks, proves enterprise Azure DevOps mastery."
     },
     "interview_kill_shot": "Use `extends` YAML templates to enforce non-bypassable CI standards, and Azure DevOps Environments to enforce approval gates, branch checks, and deployment locks.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 31,
-    "displayIndex": 257
+    "sourceDataset": "hcl",
+    "sourceIndex": 2,
+    "displayIndex": 257,
+    "company": "HCL"
   },
   {
     "id": "Q0258",
@@ -27347,9 +27350,10 @@
       "why": "Combining PR-level `tfsec`/`Checkov` gates, plan review, and saved-plan/approved `apply` on a private agent covers the full DevSecOps IaC lifecycle."
     },
     "interview_kill_shot": "Never apply Terraform from a laptop — gate every PR with `fmt`, `validate`, `tfsec`/`Checkov`, and a peer-reviewed `terraform plan` before an approved pipeline applies it.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 32,
-    "displayIndex": 258
+    "sourceDataset": "hcl",
+    "sourceIndex": 3,
+    "displayIndex": 258,
+    "company": "HCL"
   },
   {
     "id": "Q0259",
@@ -27409,9 +27413,10 @@
       "why": "Explaining the exact state-index shift mechanism and knowing `terraform state mv` for zero-downtime migration is a classic senior Terraform differentiator."
     },
     "interview_kill_shot": "Use `count` only for 0-or-1 feature flags; use `for_each` for every resource collection so removing one item never shifts indices and destroys its neighbors.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 33,
-    "displayIndex": 259
+    "sourceDataset": "hcl",
+    "sourceIndex": 4,
+    "displayIndex": 259,
+    "company": "HCL"
   },
   {
     "id": "Q0260",
@@ -27450,9 +27455,10 @@
       "why": "Highlighting `-detailed-exitcode`, `-refresh-only`, and modern declarative `import {}` blocks over manual local CLI imports shows up-to-date Terraform expertise."
     },
     "interview_kill_shot": "Detect drift early with scheduled `terraform plan -refresh-only` checks, and onboard manual Azure resources safely through PR-reviewed declarative `import` blocks.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 34,
-    "displayIndex": 260
+    "sourceDataset": "hcl",
+    "sourceIndex": 5,
+    "displayIndex": 260,
+    "company": "HCL"
   },
   {
     "id": "Q0261",
@@ -27492,9 +27498,10 @@
       "why": "Specifics like `set -euo pipefail`, `$ErrorActionPreference = \"Stop\"`, `$LASTEXITCODE`, and `##vso[task.setvariable]` prove real day-to-day Azure DevOps scripting fluency."
     },
     "interview_kill_shot": "Every CI/CD script must be fail-fast (`set -euo pipefail` / `Stop`), idempotent on retries, and authenticated through `AzureCLI@2` or `AzurePowerShell@5`.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 35,
-    "displayIndex": 261
+    "sourceDataset": "hcl",
+    "sourceIndex": 6,
+    "displayIndex": 261,
+    "company": "HCL"
   },
   {
     "id": "Q0262",
@@ -27534,9 +27541,10 @@
       "why": "Mentioning `use_azuread_auth = true`, disabling shared keys, Blob Versioning, and `CanNotDelete` locks shows production-grade Azure backend hardening."
     },
     "interview_kill_shot": "Harden your Terraform state Storage Account with Entra ID RBAC (`use_azuread_auth`), Private Endpoints, Blob Versioning, and a `CanNotDelete` lock.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 36,
-    "displayIndex": 262
+    "sourceDataset": "hcl",
+    "sourceIndex": 7,
+    "displayIndex": 262,
+    "company": "HCL"
   },
   {
     "id": "Q0263",
@@ -27576,9 +27584,10 @@
       "why": "Covering Slot Settings pinning, atomic VIP swap rollback, and `vnetImagePullEnabled` + `AcrPull` for private ACR pulls addresses both deployment reliability and enterprise networking."
     },
     "interview_kill_shot": "Deploy to a staging slot, pin environment configs as Slot Settings, and swap atomically — while using Managed Identity (`AcrPull`) over VNet Integration for private ACR pulls.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 37,
-    "displayIndex": 263
+    "sourceDataset": "hcl",
+    "sourceIndex": 8,
+    "displayIndex": 263,
+    "company": "HCL"
   },
   {
     "id": "Q0264",
@@ -27617,9 +27626,10 @@
       "why": "Distinguishing the 5-minute tactical unblock from the strategic OIDC migration proves mature incident ownership."
     },
     "interview_kill_shot": "Rotate the expired Service Principal secret to unblock deployments in minutes, then convert the Service Connection to Workload Identity Federation (OIDC) so secrets never expire again.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 38,
-    "displayIndex": 264
+    "sourceDataset": "hcl",
+    "sourceIndex": 9,
+    "displayIndex": 264,
+    "company": "HCL"
   },
   {
     "id": "Q0265",
@@ -27658,9 +27668,10 @@
       "why": "Walking through the exact `terraform state mv` remediation and post-move `terraform plan` verification demonstrates hands-on Terraform state surgery under pressure."
     },
     "interview_kill_shot": "Never apply a `count` index-shift destroy — refactor to `for_each`, remap live resources with `terraform state mv`, and verify zero-impact in `terraform plan` first.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 39,
-    "displayIndex": 265
+    "sourceDataset": "hcl",
+    "sourceIndex": 10,
+    "displayIndex": 265,
+    "company": "HCL"
   },
   {
     "id": "Q0266",
@@ -27720,8 +27731,9 @@
       "why": "Explaining *why* Trunk-Based beats GitFlow for CI/CD microservices, and naming the exact Azure Repos Branch Policy settings, shows practical DevOps workflow ownership."
     },
     "interview_kill_shot": "Use Trunk-Based Development with short-lived feature branches for CI/CD speed, backed by strict Azure Repos Branch Policies (Build Validation + Reviewers + Squash Merge) on `main`.",
-    "sourceDataset": "infra_azure",
-    "sourceIndex": 40,
-    "displayIndex": 266
+    "sourceDataset": "hcl",
+    "sourceIndex": 11,
+    "displayIndex": 266,
+    "company": "HCL"
   }
 ]

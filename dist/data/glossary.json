@@ -15113,5 +15113,395 @@
         "KW-000123"
       ]
     }
+  },
+  {
+    "keywordId": "KW-000525",
+    "keyword": "Azure Bicep",
+    "category": "Infrastructure as Code",
+    "interviewDomain": "Automation",
+    "difficulty": "Intermediate",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "A domain-specific language (DSL) using declarative syntax to deploy Azure resources, transpiling directly into ARM JSON templates without requiring a state file.",
+      "detailedExplanation": "A domain-specific language (DSL) using declarative syntax to deploy Azure resources, transpiling directly into ARM JSON templates without requiring a state file. The Bicep CLI compiles `.bicep` files into standard ARM JSON and submits them to Azure Resource Manager; `what-if` previews changes against live Azure state.",
+      "whyItExists": "ARM JSON templates are verbose and hard to maintain; Bicep provides clean syntax, type safety, and modularization while keeping Azure-native stateless deployments.",
+      "howItWorks": "The Bicep CLI compiles `.bicep` files into standard ARM JSON and submits them to Azure Resource Manager; `what-if` previews changes against live Azure state.",
+      "realWorldUsage": "Deploying Azure-only workloads needing Day-0 API support without managing Terraform remote state.",
+      "interviewExpectation": "Know how Bicep compares to ARM JSON and Terraform (stateless vs stateful).",
+      "commonMistakes": [
+        "Assuming Bicep works for AWS/GCP",
+        "Confusing Bicep modules with Terraform state"
+      ],
+      "followUpQuestions": [
+        "When would you pick Bicep over Terraform?",
+        "How does az deployment group what-if work?"
+      ],
+      "relatedKeywords": [
+        "Terraform",
+        "ARM Template",
+        "Infrastructure as Code (IaC)"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000526",
+    "keyword": "ARM Template",
+    "category": "Infrastructure as Code",
+    "interviewDomain": "Automation",
+    "difficulty": "Intermediate",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "Azure Resource Manager (ARM) JSON files that declaratively define the Azure infrastructure and configuration to deploy to a resource group or subscription.",
+      "detailedExplanation": "Azure Resource Manager (ARM) JSON files that declaratively define the Azure infrastructure and configuration to deploy to a resource group or subscription. Submitted to the Azure Resource Manager API in Incremental or Complete mode; Bicep now serves as the recommended authoring syntax on top of ARM.",
+      "whyItExists": "Provides Azure's foundational declarative deployment engine with idempotent provisioning.",
+      "howItWorks": "Submitted to the Azure Resource Manager API in Incremental or Complete mode; Bicep now serves as the recommended authoring syntax on top of ARM.",
+      "realWorldUsage": "Legacy enterprise Azure automation and compiled output of Bicep templates.",
+      "interviewExpectation": "Understand Incremental vs Complete deployment modes and why Bicep is preferred for authoring.",
+      "commonMistakes": [
+        "Running Complete mode in production without checking existing resources"
+      ],
+      "followUpQuestions": [
+        "What is the difference between Incremental and Complete mode in ARM?"
+      ],
+      "relatedKeywords": [
+        "Azure Bicep",
+        "Infrastructure as Code (IaC)"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000527",
+    "keyword": "Managed Identity",
+    "category": "Identity & Access Management",
+    "interviewDomain": "Security",
+    "difficulty": "Intermediate",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "A Microsoft Entra ID feature that gives Azure resources an automatically managed identity to authenticate to Azure services without storing credentials in code.",
+      "detailedExplanation": "A Microsoft Entra ID feature that gives Azure resources an automatically managed identity to authenticate to Azure services without storing credentials in code. Available as System-assigned (tied to one resource) or User-assigned (shared across resources); Azure rotates the underlying credentials automatically.",
+      "whyItExists": "Eliminates hardcoded Service Principal secrets and manual credential rotation for Azure-to-Azure communication.",
+      "howItWorks": "Available as System-assigned (tied to one resource) or User-assigned (shared across resources); Azure rotates the underlying credentials automatically.",
+      "realWorldUsage": "App Service reading Key Vault secrets, AKS kubelet pulling from ACR via AcrPull RBAC role.",
+      "interviewExpectation": "Distinguish System-assigned vs User-assigned Managed Identities.",
+      "commonMistakes": [
+        "Using a Service Principal with an expiring secret for intra-Azure resource access"
+      ],
+      "followUpQuestions": [
+        "When would you use User-assigned instead of System-assigned Managed Identity?"
+      ],
+      "relatedKeywords": [
+        "Service Principal",
+        "Workload Identity Federation",
+        "Azure Key Vault"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000528",
+    "keyword": "Service Principal",
+    "category": "Identity & Access Management",
+    "interviewDomain": "Security",
+    "difficulty": "Intermediate",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "An identity created in Microsoft Entra ID for applications, hosted services, and automated tools to access Azure resources via RBAC.",
+      "detailedExplanation": "An identity created in Microsoft Entra ID for applications, hosted services, and automated tools to access Azure resources via RBAC. Authenticates using a Client ID paired with either a Client Secret, Certificate, or Federated OIDC Credential.",
+      "whyItExists": "Allows non-human automation tools (like CI/CD pipelines) to authenticate without tying permissions to an individual user account.",
+      "howItWorks": "Authenticates using a Client ID paired with either a Client Secret, Certificate, or Federated OIDC Credential.",
+      "realWorldUsage": "Backing Azure DevOps Service Connections when deploying Terraform or Helm charts.",
+      "interviewExpectation": "Explain why OIDC federated credentials are preferred over static client secrets.",
+      "commonMistakes": [
+        "Setting long-lived client secrets without rotation alerts, causing AADSTS7000215 outages"
+      ],
+      "followUpQuestions": [
+        "How do you fix AADSTS7000215 in a pipeline?"
+      ],
+      "relatedKeywords": [
+        "Managed Identity",
+        "Workload Identity Federation",
+        "RBAC"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000529",
+    "keyword": "Azure Container Registry (ACR)",
+    "category": "Containers",
+    "interviewDomain": "Deployment",
+    "difficulty": "Intermediate",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "A managed, private Docker/OCI container registry service in Azure for storing and managing container images and Helm charts.",
+      "detailedExplanation": "A managed, private Docker/OCI container registry service in Azure for storing and managing container images and Helm charts. CI pipelines push SHA-tagged images to ACR; AKS or App Service pulls images via Managed Identity (`AcrPull`) over Private Endpoints.",
+      "whyItExists": "Provides low-latency, private, RBAC-controlled image storage co-located in Azure regions with AKS and App Service.",
+      "howItWorks": "CI pipelines push SHA-tagged images to ACR; AKS or App Service pulls images via Managed Identity (`AcrPull`) over Private Endpoints.",
+      "realWorldUsage": "Central artifact store for microservices deployed to AKS.",
+      "interviewExpectation": "Know how to secure ACR with Private Endpoints, `AcrPull` RBAC, and retention policies.",
+      "commonMistakes": [
+        "Enabling the ACR Admin User account instead of using Managed Identity RBAC"
+      ],
+      "followUpQuestions": [
+        "How do you pull from a private ACR when public access is disabled?"
+      ],
+      "relatedKeywords": [
+        "Docker",
+        "AKS",
+        "Managed Identity"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000530",
+    "keyword": "Azure Storage Account",
+    "category": "Database & Storage",
+    "interviewDomain": "Architecture",
+    "difficulty": "Beginner",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "An Azure service providing durable, scalable cloud storage for Blobs, Files, Queues, and Tables — commonly used as the Terraform remote state backend.",
+      "detailedExplanation": "An Azure service providing durable, scalable cloud storage for Blobs, Files, Queues, and Tables — commonly used as the Terraform remote state backend. Terraform `azurerm` backend stores `.tfstate` in a Blob container and acquires an Azure Blob Lease during `plan`/`apply`.",
+      "whyItExists": "Provides highly available object storage with built-in encryption, versioning, soft delete, and blob lease locking.",
+      "howItWorks": "Terraform `azurerm` backend stores `.tfstate` in a Blob container and acquires an Azure Blob Lease during `plan`/`apply`.",
+      "realWorldUsage": "Hosting Terraform remote state with `use_azuread_auth = true`, Blob Versioning, and Private Endpoints.",
+      "interviewExpectation": "Know how to harden a Storage Account for Terraform state (no shared keys, versioning, locks).",
+      "commonMistakes": [
+        "Leaving Shared Access Keys enabled or forgetting Blob Versioning on state containers"
+      ],
+      "followUpQuestions": [
+        "How does Terraform lock state in Azure Blob Storage?"
+      ],
+      "relatedKeywords": [
+        "Terraform",
+        "State Locking",
+        "Azure Private Endpoint"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000531",
+    "keyword": "Azure Repos",
+    "category": "Git & Version Control",
+    "interviewDomain": "Automation",
+    "difficulty": "Beginner",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "A set of version control tools in Azure DevOps providing private Git repositories, Pull Requests, and enforceable Branch Policies.",
+      "detailedExplanation": "A set of version control tools in Azure DevOps providing private Git repositories, Pull Requests, and enforceable Branch Policies. Protects `main` branches using Branch Policies (minimum reviewers, Build Validation CI checks, comment resolution, and merge types).",
+      "whyItExists": "Integrates source control directly with Azure Pipelines and Azure Boards work-item tracking.",
+      "howItWorks": "Protects `main` branches using Branch Policies (minimum reviewers, Build Validation CI checks, comment resolution, and merge types).",
+      "realWorldUsage": "Hosting application and Terraform repositories with enforced Squash Merge and CI gates.",
+      "interviewExpectation": "Explain how Branch Policies enforce code quality and CI validation before merging.",
+      "commonMistakes": [
+        "Allowing direct pushes to main or bypassing Build Validation checks"
+      ],
+      "followUpQuestions": [
+        "What branch policies do you enforce on main in Azure Repos?"
+      ],
+      "relatedKeywords": [
+        "Git",
+        "Azure DevOps",
+        "Pull Request"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000532",
+    "keyword": "Azure DevOps Environments",
+    "category": "CI/CD",
+    "interviewDomain": "Deployment",
+    "difficulty": "Intermediate",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "A logical target in Azure DevOps Pipelines representing where an application is deployed (e.g., Dev, Staging, Prod) with built-in deployment history, approvals, and checks.",
+      "detailedExplanation": "A logical target in Azure DevOps Pipelines representing where an application is deployed (e.g., Dev, Staging, Prod) with built-in deployment history, approvals, and checks. Referenced via `environment: prod` inside a YAML `deployment:` job; pauses execution until all configured Approvals, Branch Controls, and Exclusive Locks pass.",
+      "whyItExists": "Decouples pipeline code from release governance — allowing platform/ops teams to enforce approvals and branch checks outside the YAML file.",
+      "howItWorks": "Referenced via `environment: prod` inside a YAML `deployment:` job; pauses execution until all configured Approvals, Branch Controls, and Exclusive Locks pass.",
+      "realWorldUsage": "Gating Staging-to-Production releases with manual approval and `refs/heads/main` branch restrictions.",
+      "interviewExpectation": "Explain how Environments enforce Approvals, Branch Control, and Exclusive Locks.",
+      "commonMistakes": [
+        "Using standard `jobs:` instead of `deployment:` jobs, which bypasses Environment approvals"
+      ],
+      "followUpQuestions": [
+        "How do you prevent two CD runs from deploying to Production at the same time?"
+      ],
+      "relatedKeywords": [
+        "Azure DevOps",
+        "CI/CD",
+        "YAML Pipelines"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000533",
+    "keyword": "tfsec / Checkov",
+    "category": "DevSecOps",
+    "interviewDomain": "Security",
+    "difficulty": "Intermediate",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "Open-source static analysis security scanners for Infrastructure as Code (Terraform, Bicep, Kubernetes YAML) that catch cloud misconfigurations before deployment.",
+      "detailedExplanation": "Open-source static analysis security scanners for Infrastructure as Code (Terraform, Bicep, Kubernetes YAML) that catch cloud misconfigurations before deployment. Scans `.tf` or `.bicep` files in CI against CIS/Azure security benchmarks and fails the pipeline if high-severity findings exist.",
+      "whyItExists": "Shifts cloud security left by blocking insecure IaC (open NSGs, unencrypted storage, missing logging) at the Pull Request stage.",
+      "howItWorks": "Scans `.tf` or `.bicep` files in CI against CIS/Azure security benchmarks and fails the pipeline if high-severity findings exist.",
+      "realWorldUsage": "Running `checkov -d .` in Azure DevOps PR pipelines prior to `terraform plan`.",
+      "interviewExpectation": "Demonstrate how IaC scanning fits into a DevSecOps PR gate.",
+      "commonMistakes": [
+        "Running security scans only after `terraform apply` instead of blocking the PR"
+      ],
+      "followUpQuestions": [
+        "How do you handle false positives or approved exceptions in Checkov/tfsec?"
+      ],
+      "relatedKeywords": [
+        "Terraform",
+        "DevSecOps Shift Left",
+        "Azure Policy"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000534",
+    "keyword": "Terraform Drift",
+    "category": "Terraform",
+    "interviewDomain": "Reliability",
+    "difficulty": "Intermediate",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "A discrepancy between the actual configuration of live cloud resources and the state recorded in Terraform's `.tfstate` file, usually caused by manual portal or CLI edits.",
+      "detailedExplanation": "A discrepancy between the actual configuration of live cloud resources and the state recorded in Terraform's `.tfstate` file, usually caused by manual portal or CLI edits. Detected using `terraform plan -refresh-only`; resolved either by reverting via `terraform apply` or importing/codifying the change in HCL.",
+      "whyItExists": "Understanding drift is critical because un-reconciled manual changes can be accidentally wiped out on the next `terraform apply`.",
+      "howItWorks": "Detected using `terraform plan -refresh-only`; resolved either by reverting via `terraform apply` or importing/codifying the change in HCL.",
+      "realWorldUsage": "Nightly scheduled Azure DevOps drift-detection pipelines with `-detailed-exitcode`.",
+      "interviewExpectation": "Explain how to detect drift and reconcile it without causing downtime.",
+      "commonMistakes": [
+        "Blindly running `terraform apply` without checking if a portal hotfix needs to be codified first"
+      ],
+      "followUpQuestions": [
+        "How do you detect and remediate Terraform drift automatically?"
+      ],
+      "relatedKeywords": [
+        "Terraform",
+        "State Locking",
+        "Infrastructure as Code (IaC)"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000535",
+    "keyword": "Terraform for_each",
+    "category": "Terraform",
+    "interviewDomain": "Automation",
+    "difficulty": "Intermediate",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "A Terraform meta-argument that creates multiple instances of a resource or module indexed by stable map keys or set strings rather than integer positions.",
+      "detailedExplanation": "A Terraform meta-argument that creates multiple instances of a resource or module indexed by stable map keys or set strings rather than integer positions. Accepts a map or `toset()` and exposes `each.key` and `each.value` inside the resource block.",
+      "whyItExists": "Prevents destructive index-shift replacements that occur with `count` when items are removed from the middle of a list.",
+      "howItWorks": "Accepts a map or `toset()` and exposes `each.key` and `each.value` inside the resource block.",
+      "realWorldUsage": "Provisioning multiple VNets, Subnets, AKS Node Pools, and RBAC role assignments.",
+      "interviewExpectation": "Contrast `for_each` vs `count` and know how to migrate using `terraform state mv`.",
+      "commonMistakes": [
+        "Passing an unknown/computed attribute into `for_each` keys at plan time"
+      ],
+      "followUpQuestions": [
+        "Why does `for_each` fail when keys depend on a resource ID not yet created?"
+      ],
+      "relatedKeywords": [
+        "Terraform",
+        "Terraform Drift"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000536",
+    "keyword": "PowerShell Az Module",
+    "category": "Scripting & Automation",
+    "interviewDomain": "Automation",
+    "difficulty": "Intermediate",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "Microsoft's official cross-platform PowerShell module (`Az`) for scripting, automating, and managing Microsoft Azure resources.",
+      "detailedExplanation": "Microsoft's official cross-platform PowerShell module (`Az`) for scripting, automating, and managing Microsoft Azure resources. Uses cmdlets like `Get-AzKeyVaultSecret` and `New-AzResourceGroup`; enforces fail-fast CI execution with `$ErrorActionPreference = \"Stop\"`.",
+      "whyItExists": "Enables object-oriented Azure automation inside `AzurePowerShell@5` pipeline tasks and Windows/Linux runbooks.",
+      "howItWorks": "Uses cmdlets like `Get-AzKeyVaultSecret` and `New-AzResourceGroup`; enforces fail-fast CI execution with `$ErrorActionPreference = \"Stop\"`.",
+      "realWorldUsage": "Automating pre-deployment checks, RBAC audits, and Key Vault validations in Azure DevOps.",
+      "interviewExpectation": "Know fail-fast error handling (`$ErrorActionPreference = \"Stop\"`, `$LASTEXITCODE`) in CI pipelines.",
+      "commonMistakes": [
+        "Forgetting `$ErrorActionPreference = \"Stop\"`, causing failed cmdlets to report green pipeline steps"
+      ],
+      "followUpQuestions": [
+        "How do you ensure a PowerShell script fails an Azure DevOps pipeline on error?"
+      ],
+      "relatedKeywords": [
+        "Azure DevOps",
+        "CI/CD",
+        "Scripting & Automation"
+      ]
+    }
+  },
+  {
+    "keywordId": "KW-000537",
+    "keyword": "YAML Pipelines Templates",
+    "category": "CI/CD",
+    "interviewDomain": "Automation",
+    "difficulty": "Intermediate",
+    "frequency": 7,
+    "importance": 8,
+    "seniority": "Senior",
+    "dependsOn": [],
+    "definition": {
+      "shortDefinition": "Reusable, parameterized Azure DevOps YAML files (`extends` or `template` references) stored in a central repository to standardize CI/CD across teams.",
+      "detailedExplanation": "Reusable, parameterized Azure DevOps YAML files (`extends` or `template` references) stored in a central repository to standardize CI/CD across teams. Application pipelines reference a central template repository via `resources.repositories` and pass parameters into `extends:`.",
+      "whyItExists": "Eliminates pipeline duplication across dozens of microservices and enforces non-bypassable security gates.",
+      "howItWorks": "Application pipelines reference a central template repository via `resources.repositories` and pass parameters into `extends:`.",
+      "realWorldUsage": "Enforcing standardized Docker build, Trivy scan, and Helm deployment stages across 20+ repos.",
+      "interviewExpectation": "Explain `extends` (governance) vs step/job `template` reuse.",
+      "commonMistakes": [
+        "Duplicating 300-line `azure-pipelines.yml` files into every microservice repository"
+      ],
+      "followUpQuestions": [
+        "How does `extends` improve pipeline security compared to regular template includes?"
+      ],
+      "relatedKeywords": [
+        "Azure DevOps",
+        "Azure DevOps Environments",
+        "CI/CD"
+      ]
+    }
   }
 ]

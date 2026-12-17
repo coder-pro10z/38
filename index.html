@@ -1651,6 +1651,8 @@
                         <div class="dropdown-submenu-header" style="margin-top: 6px;">Coforge / Infinite Locus</div>
                         <div class="dropdown-item" id="opt-infinite-locus" onclick="selectDataset('infinite_locus')">JD Prep (48 Q&A) <span></span></div>
                         <div class="dropdown-item" id="opt-infinite-locus-interview" onclick="selectDataset('infinite_locus_interview')">Infinite Locus Interview (28 Q&A) <span></span></div>
+                        <div class="dropdown-submenu-header" style="margin-top: 6px;">HCL</div>
+                        <div class="dropdown-item" id="opt-hcl" onclick="selectDataset('hcl')">Azure DevOps & Terraform JD (12 Q&A) <span></span></div>
                         <hr style="border: 0; border-top: 1px solid var(--border); margin: 4px 0;">
                         <div class="dropdown-item" id="opt-merged-dataset" onclick="selectDataset('merged')">📦 All Questions (266) <span></span></div>
                         <div class="dropdown-item active-item" id="opt-default-dataset" onclick="selectDataset('default')">Default Scenarios <span>✓</span></div>
@@ -2420,6 +2422,7 @@ async function selectDataset(type) {
     const optInfraAz = document.getElementById('opt-infra-azure');
     const optInfLocus = document.getElementById('opt-infinite-locus');
     const optInfLocusInterview = document.getElementById('opt-infinite-locus-interview');
+    const optHcl = document.getElementById('opt-hcl');
     const optMerged = document.getElementById('opt-merged-dataset');
     const optDef = document.getElementById('opt-default-dataset');
     
@@ -2433,6 +2436,7 @@ async function selectDataset(type) {
         if (optInfraAz) { optInfraAz.classList.remove('active-item'); if(optInfraAz.querySelector('span')) optInfraAz.querySelector('span').innerText = ''; }
         if (optInfLocus) { optInfLocus.classList.remove('active-item'); if(optInfLocus.querySelector('span')) optInfLocus.querySelector('span').innerText = ''; }
         if (optInfLocusInterview) { optInfLocusInterview.classList.remove('active-item'); if(optInfLocusInterview.querySelector('span')) optInfLocusInterview.querySelector('span').innerText = ''; }
+        if (optHcl) { optHcl.classList.remove('active-item'); if(optHcl.querySelector('span')) optHcl.querySelector('span').innerText = ''; }
         if (optMerged) { optMerged.classList.remove('active-item'); if(optMerged.querySelector('span')) optMerged.querySelector('span').innerText = ''; }
         optDef.classList.remove('active-item');
         if(optDef.querySelector('span')) optDef.querySelector('span').innerText = '';
@@ -2443,6 +2447,7 @@ async function selectDataset(type) {
         else if (type === 'infra_azure') { if(optInfraAz) { optInfraAz.classList.add('active-item'); optInfraAz.querySelector('span').innerText = '✓'; } }
         else if (type === 'infinite_locus') { if(optInfLocus) { optInfLocus.classList.add('active-item'); optInfLocus.querySelector('span').innerText = '✓'; } }
         else if (type === 'infinite_locus_interview') { if(optInfLocusInterview) { optInfLocusInterview.classList.add('active-item'); optInfLocusInterview.querySelector('span').innerText = '✓'; } }
+        else if (type === 'hcl') { if(optHcl) { optHcl.classList.add('active-item'); optHcl.querySelector('span').innerText = '✓'; } }
         else if (type === 'merged') { if(optMerged) { optMerged.classList.add('active-item'); optMerged.querySelector('span').innerText = '✓'; } }
         else { optDef.classList.add('active-item'); optDef.querySelector('span').innerText = '✓'; }
     }
@@ -3122,6 +3127,7 @@ function getStorageKeyForDataset(ds) {
     if (ds === 'infra_azure') return 'infra_azure_ratings';
     if (ds === 'infinite_locus') return 'infinite_locus_ratings';
     if (ds === 'infinite_locus_interview') return 'infinite_locus_interview_ratings';
+    if (ds === 'hcl') return 'hcl_ratings';
     if (ds === 'merged') return 'merged_ratings';
     return 'k8s_dashboard_ratings';
 }
